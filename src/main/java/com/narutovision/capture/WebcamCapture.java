@@ -36,9 +36,14 @@ public final class WebcamCapture implements FrameSource {
         capture = found != null ? found : new VideoCapture();
         openedIndex = foundIndex;
         if (capture.isOpened()) {
-            capture.set(Videoio.CAP_PROP_FRAME_WIDTH, config.width());
-            capture.set(Videoio.CAP_PROP_FRAME_HEIGHT, config.height());
+            // Nao forcar resolucao: algumas webcams param de entregar
+            // frames se o tamanho pedido nao for suportado.
             capture.set(Videoio.CAP_PROP_BUFFERSIZE, 1); // menos latencia
+            System.out.println("Resolucao da camera: " + (int) capture.get(Videoio.CAP_PROP_FRAME_WIDTH)
+                + "x" + (int) capture.get(Videoio.CAP_PROP_FRAME_HEIGHT));
+        } else {
+            System.out.println("Nenhuma camera entregou imagens nos indices "
+                + config.cameraIndex() + " a " + (config.cameraIndex() + 2) + ".");
         }
     }
 
@@ -46,7 +51,7 @@ public final class WebcamCapture implements FrameSource {
     private static boolean deliversFrames(VideoCapture candidate) {
         Mat probe = new Mat();
         try {
-            for (int i = 0; i < 30; i++) {
+            for (int i = 0; i < 60; i++) {
                 if (candidate.read(probe) && !probe.empty()) return true;
             }
             return false;
