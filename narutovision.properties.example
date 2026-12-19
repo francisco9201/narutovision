@@ -1,0 +1,12 @@
+# Copie para narutovision.properties e ajuste se necessario.
+camera.index=0
+camera.width=1280
+camera.height=720
+gesture.confirmFrames=12
+gesture.smoothingWindow=7
+jutsu.cooldownMillis=1500
+jutsu.effectMillis=2200
+view.mirror=true
+view.debug=false
+vision.minHandAreaRatio=0.008
+vision.maxHandAreaRatio=0.55

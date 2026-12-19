@@ -1,0 +1,5 @@
+target/
+narutovision.properties
+*.class
+.idea/
+*.iml
