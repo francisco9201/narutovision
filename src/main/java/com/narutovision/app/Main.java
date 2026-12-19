@@ -31,7 +31,9 @@ public final class Main {
     private static final String WINDOW = "NarutoVision";
 
     public static void main(String[] args) {
+        System.out.println("NarutoVision iniciando...");
         OpenCV.loadLocally();
+        System.out.println("OpenCV carregado: " + Core.VERSION);
         AppConfig config;
         try {
             config = AppConfig.load(args);
@@ -107,6 +109,7 @@ public final class Main {
                 }
 
                 int key = HighGui.waitKey(paused ? 30 : 1);
+                if (key >= 0) System.out.println("Tecla recebida: " + key);
                 if (key < 0) continue;
                 int k = Character.toLowerCase(key & 0xFF);
                 if (key == 27 || k == 'q') break;
